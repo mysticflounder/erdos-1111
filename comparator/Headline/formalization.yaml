@@ -1,0 +1,111 @@
+# formalization.yaml (v0.3): metadata for this formalization.
+# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill in.
+
+version: "v0.3"
+
+project:
+  name: "erdos-1111"
+  authors: ["mysticflounder"]
+  license: "MIT"
+  license_note: "MIT for all Lean code; CC BY 4.0 for text and data"
+  repo: "https://github.com/mysticflounder/erdos-1111"
+  repo_note: "intended location; not yet published when this file was written (2026-12-26)"
+
+arxiv_categories: ["math.CO"]
+msc2020: ["05C15", "05C80"]
+
+# What was formalized: an original sharpening (constant 4) of a theorem of Liu and Meng (constant 6).
+sources:
+  - title: "Erdős problem #1111"
+    id: "https://www.erdosproblems.com/1111"
+    type: "website"
+    note: "the problem"
+  - title: "Erdős 1111: the El-Zahar–Erdős statement fails already for c = 5"
+    authors: ["mysticflounder"]
+    id: "proof.md in this repository"
+    type: "manuscript"
+    note: "the informal proof that was formalized; written by a Claude agent"
+  - title: "A disproof of the El-Zahar–Erdős conjecture"
+    authors: ["Chenghua Liu", "Boning Meng"]
+    id: "arXiv:2611.24735"
+    type: "preprint"
+    note: >
+      The theorem with the constant 6. Source of the random graph, the order on the block pairs,
+      conditions (L) and (S), and Steps 0 and 1 of Lemma 1.
+  - title: "Coloring, complete pairs, and domination in tournaments"
+    authors: ["Guantao Chen", "Shengze Wang"]
+    id: "arXiv:2612.23355, Theorem 3.1"
+    type: "preprint"
+    note: "a related construction, also with the constant 6; not used in the proof"
+  - title: "On a problem of El-Zahar and Erdős"
+    authors: ["Tung Nguyen", "Alex Scott", "Paul Seymour"]
+    id: "arXiv:2303.13449; J. Combin. Theory Ser. B 165 (2024), 211–222"
+    type: "article"
+    note: "a positive result under a minimum-degree condition; not used in the proof"
+  - title: "On the existence of two non-neighboring subgraphs in a graph"
+    authors: ["Mohamed El-Zahar", "Paul Erdős"]
+    id: "Combinatorica 5 (1985), 295–300, DOI 10.1007/BF02579243"
+    type: "article"
+    note: "origin of the problem; cited from later papers, not read directly"
+
+status:
+  scope: >
+    For all d ≥ 1 and g ≥ 4 there is a finite graph with chromatic number at least d and girth at
+    least g in which every anticomplete pair has a side of chromatic number at most 4. Complete and
+    without external hypotheses. The corollary that the El-Zahar–Erdős statement fails for t ≥ 3 and
+    c ≥ 5 is not formalized.
+  sorry_count: 0
+  sorry_note: "Challenge.lean contains one sorry by design; it is not part of the proof"
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  theorems:
+    - "Headline.erdos_1111"
+  main_results:
+    - declaration: "Headline.erdos_1111"
+      file: "comparator/Headline/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+    - declaration: "Erdos1111.erdos_1111"
+      file: "Erdos1111/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude"]
+      framework: "Claude Code"
+      cost:
+        wall_time: "{{NEEDS_ADAM_INPUT}}"
+        spend_usd: "{{NEEDS_ADAM_INPUT}}"
+        hardware: "{{NEEDS_ADAM_INPUT}}"
+        tokens: "{{NEEDS_ADAM_INPUT}}"
+  notes: >
+    Claude agents wrote the informal proof, the referee report and the Lean proof in December 2026.
+
+fidelity:
+  divergences: >
+    None known. Girth is SimpleGraph.egirth, which is ⊤ for a graph without cycles. The informal
+    theorem and the Lean theorem have the same ranges of d and g.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >
+    One AI referee confirmed the informal proof (referee/1111-proof1.json). No human peer review. The
+    leanprover/comparator run passed locally on macOS on 2026-12-26 with the nanoda and Lean kernels
+    and without a sandbox (fake-landrun.sh).
+
+alignment:
+  namespace: "Erdos1111 (comparator restatement under Headline)"
+  statements:
+    - source: "Theorem in proof.md"
+      lean: "Erdos1111.erdos_1111"
+      module: "Erdos1111.Main"
+      status: "proved"
+    - source: "Corollary in proof.md"
+      status: "not formalized"
