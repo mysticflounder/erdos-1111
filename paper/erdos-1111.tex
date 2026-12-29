@@ -8,6 +8,7 @@
 \usepackage{enumitem}
 \setlist{itemsep=2pt,topsep=4pt}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
@@ -18,13 +19,15 @@
 \newcommand{\Exp}{\mathbb{E}}
 % Unicode symbols used in the Lean excerpt, each one typewriter cell wide.
 \newcommand{\leansym}[1]{\makebox[0.525em][c]{\ensuremath{#1}}}
-\DeclareUnicodeCharacter{2115}{\leansym{\mathbb{N}}}
+% For symbols wider than a cell: squeeze the width, keep the given height.
+\newcommand{\leanfit}[2]{\makebox[0.525em][c]{\resizebox{0.5em}{#1}{\ensuremath{#2}}}}
+\DeclareUnicodeCharacter{2115}{\leanfit{1.55ex}{\mathbb{N}}}
 \DeclareUnicodeCharacter{2203}{\leansym{\exists}}
 \DeclareUnicodeCharacter{2200}{\leansym{\forall}}
 \DeclareUnicodeCharacter{2227}{\leansym{\wedge}}
 \DeclareUnicodeCharacter{2264}{\leansym{\le}}
-\DeclareUnicodeCharacter{2192}{\leansym{\to}}
-\DeclareUnicodeCharacter{221E}{\leansym{\infty}}
+\DeclareUnicodeCharacter{2192}{\leanfit{0.9ex}{\to}}
+\DeclareUnicodeCharacter{221E}{\leanfit{1ex}{\infty}}
 \DeclareUnicodeCharacter{00AC}{\leansym{\neg}}
 \allowdisplaybreaks[2]
 \emergencystretch=1.4em
@@ -84,9 +87,10 @@ Seymour \cite{NSS} proved that under the same hypotheses one finds anticomplete
 \(A,B\) such that \(G[A]\) has minimum degree at least \(c\) and
 \(\chi(B)\ge c\). In December 2026, Yu \cite{Yu} posted two preprints that state a proof
 for intersection graphs of products of subtrees of finitely many trees; we have
-not checked them. Klingelhoefer and Newman \cite{KN} showed that the El-Zahar--Erd\H{o}s
-statement and a conjecture of Nguyen, Scott and Seymour on complete pairs in
-tournaments of large chromatic number imply one another.
+not checked them. Nguyen, Scott and Seymour \cite{NSStour} showed that a
+conjecture of theirs on complete pairs in tournaments of large chromatic number
+implies the El-Zahar--Erd\H{o}s statement, and Klingelhoefer and Newman
+\cite{KN} proved the converse implication.
 
 \paragraph{The disproof.} Liu and Meng \cite{LM} (18 November 2026) proved that
 for all \(d\ge1\) and \(g\ge4\) there is a graph with chromatic number at least
@@ -137,14 +141,16 @@ complete proofs, with our choice of parameters.
 \paragraph{Idea.} The vertex set of the random graph is divided into blocks
 \(V_1,\ldots,V_r\), and the edge densities between blocks increase very rapidly
 along a fixed order of the block pairs. If \(A\) and \(B\) are anticomplete,
-then for one of them, say \(B\), there is an index \(i\) such that every block
+then for one of them, say \(B\), there are indices \(i<j\) such that every block
 pair on which \(B\) is large has one block among \(V_1,\ldots,V_i\) and the
-other after \(V_i\). Each of the two parts of \(B\) is then 2-degenerate, hence
-3-colourable, which gives \(\chi(B)\le 6\) \cite{LM}. We move from the upper
-part to the lower part those vertices that have a neighbour in a later block of
-\(B\). Condition (N) says that in a random graph there are few of them: so few
-that the enlarged lower part is still 3-colourable. What remains of the upper
-part is an independent set, so \(3+1\) colours suffice.
+other among \(V_j,\ldots,V_r\). The part of \(B\) before \(V_j\) and the part
+from \(V_j\) on are then both 2-degenerate, hence 3-colourable, which gives
+\(\chi(B)\le 6\); this is the argument of Liu and Meng \cite{LM}. We move from
+the second part to the first those vertices that have a neighbour in a later
+block of \(B\). Condition (N), which a random graph satisfies, implies that
+there are few of them: so few that the enlarged first part is still
+3-colourable. What remains of the second part is an independent set, so \(3+1\)
+colours suffice.
 
 \section{Blocks, pairs and conditions}\label{sec:setup}
 
@@ -567,6 +573,13 @@ On a problem of El-Zahar and Erd\H{o}s,
 \emph{J.\ Combin.\ Theory Ser.~B} \textbf{165} (2024), 211--222,
 \href{https://doi.org/10.1016/j.jctb.2023.11.004}{doi:10.1016/j.jctb.2023.11.004};
 \href{https://arxiv.org/abs/2303.13449}{arXiv:2303.13449}.
+
+\bibitem{NSStour}
+T.~Nguyen, A.~Scott and P.~Seymour,
+Some results and problems on tournament structure,
+\emph{J.\ Combin.\ Theory Ser.~B} \textbf{173} (2025), 146--183,
+\href{https://doi.org/10.1016/j.jctb.2025.02.002}{doi:10.1016/j.jctb.2025.02.002};
+\href{https://arxiv.org/abs/2306.02364}{arXiv:2306.02364}.
 
 \bibitem{Tok}
 tokengr1nder,
