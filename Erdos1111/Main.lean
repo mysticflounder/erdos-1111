@@ -7,7 +7,7 @@ Main theorem (`Erdos1111.erdos_1111`): for all integers `d ≥ 1` and `g ≥ 4` 
 with chromatic number at least `d` and girth at least `g` in which every anticomplete pair `A, B`
 satisfies `min (χ(A)) (χ(B)) ≤ 4`.
 
-Informal proof: `proof.md` at the repository root.
+Informal proof: `proof.md` at the repository root; typeset version `paper/erdos-1111.pdf`.
 
 **Hypotheses.** None. The informal proof is self-contained, so the main theorem has no external
 premise.
@@ -18,8 +18,10 @@ Section 3 of `proof.md`) is `lemma2`, and Section 4 is carried out in `exists_co
 
 **Credits** (from `proof.md`). The random graph, the order on the block pairs, conditions (L) and
 (S), and Steps 0 and 1 of Lemma 1 are due to Chenghua Liu and Boning Meng, *A disproof of the
-El-Zahar–Erdős conjecture*, arXiv:2611.24735, who prove the theorem with the constant 6. Guantao
-Chen and Shengze Wang, arXiv:2612.23355, Theorem 3.1, also obtain the constant 6.
+El-Zahar–Erdős conjecture*, arXiv:2611.24735, who prove the theorem with the constant 6. The (L),
+(S) and short-cycle parts of Lemma 2 are their Lemma 3, and Section 4 follows their proof of
+Theorem 1. New are condition (N) and Steps 2 and 3 of Lemma 1. Guantao Chen and Shengze Wang,
+arXiv:2612.23355, Theorem 3.1, also obtain the constant 6.
 
 **Conventions.** Blocks are indexed from `0`: the vertex set of `H` is `Fin r × Fin n`, and the
 block of `v` is `v.1`. Thresholds are real numbers.

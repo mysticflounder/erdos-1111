@@ -1,1 +1,16 @@
 .lake/
+
+# LaTeX build outputs (the compiled paper/erdos-1111.pdf is tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python and macOS
+__pycache__/
+.DS_Store

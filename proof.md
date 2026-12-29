@@ -2,6 +2,7 @@
 
 Label: `PROVEN` (1 AI referee report, verdict confirmed: `referee/1111-proof1.json`; the theorem is also
 proved in Lean, see `README.md`). Written by an AI agent (Anthropic Claude) in December 2026.
+The typeset version, with full references, is `paper/erdos-1111.pdf`.
 
 **Relation to the literature.** The El-Zahar–Erdős statement was disproved by
 Chenghua Liu and Boning Meng, *A disproof of the El-Zahar–Erdős conjecture*,
@@ -9,9 +10,13 @@ arXiv:2611.24735 (18 Nov 2026), with the constant 6 in place of 4 in the
 theorem below (so for c = 7). Theorem 3.1 of Guantao Chen and Shengze Wang,
 arXiv:2612.23355 (14 Dec 2026), also gives the constant 6. The random graph,
 the order on the block pairs, conditions (L) and (S) and Steps 0 and 1 of
-Lemma 1 are due to Liu and Meng. New here are condition (N) and Steps 2 and 3
-of Lemma 1, which replace 3 + 3 colours by 3 + 1 colours. The proof below is
-self-contained.
+Lemma 1 are due to Liu and Meng (their Lemma 2). The (L), (S) and short-cycle
+parts of Lemma 2 are their Lemma 3, and Section 4 follows their proof of
+Theorem 1 (r = 2d + 2, the bound on independent sets, and the deletion of one
+vertex per short cycle; the method goes back to Erdős, *Graph theory and
+probability*, 1959). New here are condition (N), its proof in Lemma 2, and
+Steps 2 and 3 of Lemma 1, which replace 3 + 3 colours by 3 + 1 colours. The
+proof below is self-contained.
 
 ## Statement
 
@@ -114,10 +119,8 @@ By Step 0, χ(X) ≤ 3. Using a fourth colour on I gives χ(B) ≤ 4. ∎
 *Machine checks.* The whole Theorem is proved in Lean 4 with mathlib: theorem
 `Erdos1111.erdos_1111` in `Erdos1111/Main.lean`, with no hypotheses besides
 d ≥ 1 and g ≥ 4. That file contains Lemma 1 (`lemma1`), Lemma 2 (`lemma2`) and
-Section 4. The Corollary and Section 5 are not formalized. The file
-`Lemma1.lean` is an earlier, separate check of the block argument of Lemma 1
-alone, in which (1), (2), (L), (N) and the conclusion of Step 0 are hypotheses
-on abstract thresholds. `README.md` says how to run both.
+Section 4. The Corollary and Section 5 are not formalized. `README.md` says how
+to build and check the Lean files.
 
 ## 3. The random graph
 

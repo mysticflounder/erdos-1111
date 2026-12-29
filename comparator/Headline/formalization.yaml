@@ -1,37 +1,42 @@
-# formalization.yaml (v0.3): metadata for this formalization.
-# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill in.
+# formalization.yaml (v0.3): metadata for the Lean formalization in this repository.
 
 version: "v0.3"
 
 project:
   name: "erdos-1111"
-  authors: ["mysticflounder"]
+  authors: ["Adam McKenna"]
   license: "MIT"
   license_note: "MIT for all Lean code; CC BY 4.0 for text and data"
   repo: "https://github.com/mysticflounder/erdos-1111"
-  repo_note: "intended location; not yet published when this file was written (2026-12-26)"
 
 arxiv_categories: ["math.CO"]
-msc2020: ["05C15", "05C80"]
+msc2020: ["05C15", "05C80", "05D40"]
 
-# What was formalized: an original sharpening (constant 4) of a theorem of Liu and Meng (constant 6).
+# What was formalized: a sharpening (constant 4) of a theorem of Liu and Meng (constant 6).
 sources:
-  - title: "Erdős problem #1111"
+  - title: "Erdős Problem #1111"
+    authors: ["T. F. Bloom (site editor)"]
     id: "https://www.erdosproblems.com/1111"
     type: "website"
     note: "the problem"
-  - title: "Erdős 1111: the El-Zahar–Erdős statement fails already for c = 5"
-    authors: ["mysticflounder"]
+  - title: "Graphs of large girth and chromatic number in which every anticomplete pair has a 4-colourable side"
+    authors: ["Adam McKenna"]
+    id: "paper/erdos-1111.tex in this repository"
+    type: "manuscript"
+    note: "unrefereed, written by AI agents"
+  - title: "proof.md"
+    authors: ["Adam McKenna"]
     id: "proof.md in this repository"
     type: "manuscript"
-    note: "the informal proof that was formalized; written by a Claude agent"
+    note: "the plain-text proof that was formalized; written by a Claude agent"
   - title: "A disproof of the El-Zahar–Erdős conjecture"
     authors: ["Chenghua Liu", "Boning Meng"]
     id: "arXiv:2611.24735"
     type: "preprint"
     note: >
       The theorem with the constant 6. Source of the random graph, the order on the block pairs,
-      conditions (L) and (S), and Steps 0 and 1 of Lemma 1.
+      conditions (L) and (S), Steps 0 and 1 of Lemma 1, the (L), (S) and short-cycle parts of
+      Lemma 2, and the deduction of the theorem from the two lemmas.
   - title: "Coloring, complete pairs, and domination in tournaments"
     authors: ["Guantao Chen", "Shengze Wang"]
     id: "arXiv:2612.23355, Theorem 3.1"
@@ -46,7 +51,7 @@ sources:
     authors: ["Mohamed El-Zahar", "Paul Erdős"]
     id: "Combinatorica 5 (1985), 295–300, DOI 10.1007/BF02579243"
     type: "article"
-    note: "origin of the problem; cited from later papers, not read directly"
+    note: "origin of the problem and the case c ≤ 3; not used in the proof"
 
 status:
   scope: >
@@ -58,6 +63,7 @@ status:
   sorry_note: "Challenge.lean contains one sorry by design; it is not part of the proof"
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+  external_hypotheses: []
   theorems:
     - "Headline.erdos_1111"
   main_results:
@@ -80,32 +86,33 @@ automation:
       models: ["Anthropic Claude"]
       framework: "Claude Code"
       cost:
-        wall_time: "{{NEEDS_ADAM_INPUT}}"
-        spend_usd: "{{NEEDS_ADAM_INPUT}}"
-        hardware: "{{NEEDS_ADAM_INPUT}}"
-        tokens: "{{NEEDS_ADAM_INPUT}}"
+        wall_time: "not recorded"
+        spend_usd: "not recorded"
+        hardware: "not recorded; GitHub Actions ubuntu-latest for CI"
+        tokens: "not recorded"
   notes: >
-    Claude agents wrote the informal proof, the referee report and the Lean proof in December 2026.
+    Claude agents wrote the informal proof, the referee report, the Lean proof and the paper in
+    December 2026.
 
 fidelity:
   divergences: >
     None known. Girth is SimpleGraph.egirth, which is ⊤ for a graph without cycles. The informal
-    theorem and the Lean theorem have the same ranges of d and g.
+    theorem and the Lean theorem have the same ranges of d and g. The Lean proof of the random-graph
+    lemma uses an exponential-moment bound where the paper uses a factorial-moment bound.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    One AI referee confirmed the informal proof (referee/1111-proof1.json). No human peer review. The
-    leanprover/comparator run passed locally on macOS on 2026-12-26 with the nanoda and Lean kernels
-    and without a sandbox (fake-landrun.sh).
+    One AI referee confirmed the informal proof (referee/1111-proof1.json). No human peer review of
+    the paper or of the formalization.
 
 alignment:
   namespace: "Erdos1111 (comparator restatement under Headline)"
   statements:
-    - source: "Theorem in proof.md"
+    - source: "Paper, Theorem 1"
       lean: "Erdos1111.erdos_1111"
       module: "Erdos1111.Main"
       status: "proved"
-    - source: "Corollary in proof.md"
+    - source: "Paper, Corollary 1"
       status: "not formalized"

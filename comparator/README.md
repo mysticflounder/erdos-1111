@@ -20,7 +20,7 @@ There is one group, `Headline/`:
 The two modules use the same namespace `Headline`, because the comparator looks up each theorem under
 the same full name in both.
 
-Outside the gate: the Corollary in `proof.md` (no `d` exists for t ≥ 3 and c ≥ 5), which is not
+Outside the gate: the Corollary of the paper (no `d` exists for t ≥ 3 and c ≥ 5), which is not
 formalized.
 
 ## Quick check
@@ -71,8 +71,7 @@ COMPARATOR_LEAN4EXPORT="$CMP/.lake/packages/lean4export/.lake/build/bin/lean4exp
   `lake env` finds it. To use another build of [nanoda](https://github.com/ammkrn/nanoda_lib), set
   `COMPARATOR_NANODA` to its path.
 
-The full check passed locally on macOS on 26 December 2026, with `fake-landrun.sh`, both with the
-toolchain's `nanoda_bin` and with one built from nanoda_lib commit
-`7aa17cf6d5aca6a298db935f5a317076db2d1e25`. The workflow
-[`../.github/workflows/comparator.yml`](../.github/workflows/comparator.yml) runs it on Linux with the
-real landrun.
+The workflow [`../.github/workflows/comparator.yml`](../.github/workflows/comparator.yml) runs the
+full check on Linux with the real landrun and with nanoda_lib commit
+`7aa17cf6d5aca6a298db935f5a317076db2d1e25`. It also passed locally on macOS on 26 December 2026, with
+`fake-landrun.sh`.

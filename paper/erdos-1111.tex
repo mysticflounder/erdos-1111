@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+% Unicode symbols used in the Lean excerpt, each one typewriter cell wide.
+\newcommand{\leansym}[1]{\makebox[0.525em][c]{\ensuremath{#1}}}
+\DeclareUnicodeCharacter{2115}{\leansym{\mathbb{N}}}
+\DeclareUnicodeCharacter{2203}{\leansym{\exists}}
+\DeclareUnicodeCharacter{2200}{\leansym{\forall}}
+\DeclareUnicodeCharacter{2227}{\leansym{\wedge}}
+\DeclareUnicodeCharacter{2264}{\leansym{\le}}
+\DeclareUnicodeCharacter{2192}{\leansym{\to}}
+\DeclareUnicodeCharacter{221E}{\leansym{\infty}}
+\DeclareUnicodeCharacter{00AC}{\leansym{\neg}}
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+\title{Graphs of large girth and chromatic number in which\\
+every anticomplete pair has a \(4\)-colourable side}
+\author{Adam McKenna\thanks{\texttt{adam@flounder.net}}}
+\date{December 29, 2026 (version 1.0.0)}
+\hypersetup{pdftitle={Graphs of large girth and chromatic number in which every anticomplete pair has a 4-colourable side},
+ pdfauthor={Adam McKenna},bookmarksnumbered=true}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two disjoint sets of vertices of a graph are \emph{anticomplete} if no edge
+joins them. El-Zahar and Erd\H{o}s asked whether, for all \(t,c\ge1\), every
+graph of sufficiently large chromatic number with clique number less than
+\(t\) has two anticomplete sets, each inducing a subgraph of chromatic number
+at least \(c\). Liu and Meng answered this negatively in November 2026: there
+are graphs of arbitrarily large chromatic number and girth in which every
+anticomplete pair has a side of chromatic number at most \(6\). Chen and Wang
+later gave another construction with the same constant. We lower the constant
+\(6\) to \(4\). Consequently the statement fails for every \(t\ge3\) and
+\(c\ge5\). El-Zahar and Erd\H{o}s proved it for \(c\le3\), so these results
+leave only \(c=4\) undecided. The random graph is that of Liu and Meng; the
+new ingredients are a condition on neighbourhoods in the random graph and a
+\(3+1\) colouring in place of a \(3+3\) colouring. The theorem is formalized
+in Lean~4.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 05C15;
+secondary 05C80, 05D40.
+
+\smallskip
+\noindent\textbf{Keywords.} Chromatic number, girth, anticomplete sets,
+random graphs, El-Zahar--Erd\H{o}s problem, Lean.
+
+\section{Introduction}
+
+All graphs are finite and simple. For a graph \(G\) and \(X\subseteq V(G)\) we
+write \(\chi(X)\) for the chromatic number of the induced subgraph \(G[X]\), and
+\(\omega(G)\) for the clique number. Sets \(A,B\subseteq V(G)\) are
+\emph{anticomplete} if they are disjoint and no edge of \(G\) joins \(A\) to
+\(B\).
+
+El-Zahar and Erd\H{o}s \cite{EZE} raised the following question; it is
+Problem~\#1111 in the list \cite{EP}. Is it true that for all integers
+\(t,c\ge1\) there is an integer \(d\ge1\) such that every graph \(G\) with
+\(\chi(G)\ge d\) and \(\omega(G)<t\) has anticomplete sets \(A,B\) with
+\(\chi(A),\chi(B)\ge c\)?
+
+\subsection{Earlier and concurrent work}
+
+\paragraph{Positive results.} El-Zahar and Erd\H{o}s \cite{EZE} proved that
+such a \(d\) exists when \(c=3\), for every \(t\); the case \(c=2\) follows from
+a theorem of Wagon \cite{Wagon}. Later papers \cite{NSS,LM} quote their theorem
+in the stronger form \(\chi(A)\ge3\), \(\chi(B)\ge c\). Nguyen, Scott and
+Seymour \cite{NSS} proved that under the same hypotheses one finds anticomplete
+\(A,B\) such that \(G[A]\) has minimum degree at least \(c\) and
+\(\chi(B)\ge c\). In December 2026, Yu \cite{Yu} posted two preprints that state a proof
+for intersection graphs of products of subtrees of finitely many trees; we have
+not checked them. Klingelhoefer and Newman \cite{KN} showed that the El-Zahar--Erd\H{o}s
+statement and a conjecture of Nguyen, Scott and Seymour on complete pairs in
+tournaments of large chromatic number imply one another.
+
+\paragraph{The disproof.} Liu and Meng \cite{LM} (18 November 2026) proved that
+for all \(d\ge1\) and \(g\ge4\) there is a graph with chromatic number at least
+\(d\) and girth at least \(g\) in which every anticomplete pair \(A,B\)
+satisfies \(\min\{\chi(A),\chi(B)\}\le6\). Taking \(g=4\), the statement fails
+for \(t=3\) and \(c=7\). Chen and Wang \cite[Theorem~3.1]{CW} (14 December
+2026) obtained the constant \(6\) with a related layered random graph, for
+every \(k\ge2\) and \(g\ge8\) with chromatic number exactly \(k\), together
+with consequences for tournaments. Lean proofs of statements with the constant
+\(6\) are public: that of Liu and Meng \cite{LMLean}, and further ones
+\cite{LTS,Tok,Jav}.
+
+\paragraph{The range \(c\le3\).} There is also work on the best value of \(d\)
+when \(c=3\) \cite{Kawane,IA}. It does not bear on the values \(c\ge4\), and we
+have not checked it.
+
+\subsection{Result}
+
+\begin{theorem}\label{thm:main}
+For all integers \(d\ge1\) and \(g\ge4\) there is a graph \(G\) with
+\(\chi(G)\ge d\) and girth at least \(g\) such that every anticomplete pair
+\(A,B\) in \(G\) satisfies \(\min\{\chi(A),\chi(B)\}\le4\).
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+For every \(t\ge3\) and every \(c\ge5\) there is no \(d\) with the property that
+\(\chi(G)\ge d\) and \(\omega(G)<t\) force anticomplete sets \(A,B\) with
+\(\chi(A),\chi(B)\ge c\).
+\end{corollary}
+
+For \(t\le2\) the statement holds for trivial reasons, since \(\omega(G)<2\)
+gives \(\chi(G)\le1\). For \(t\ge3\) it holds when \(c\le3\) \cite{EZE} and
+fails when \(c\ge5\). The case \(c=4\) is not settled here, and we know of no
+source that settles it.
+
+\paragraph{What is taken from Liu and Meng, and what is new.} The random graph
+on ordered blocks, the order on the block pairs, conditions (L) and (S) below,
+and Steps 0 and 1 of Lemma~\ref{lem:det} are due to Liu and Meng
+\cite[Lemma~2]{LM}. The parts of Lemma~\ref{lem:random} concerning (L), (S) and
+short cycles are \cite[Lemma~3]{LM}, and the deduction of
+Theorem~\ref{thm:main} from the two lemmas in Section~\ref{sec:proof} follows
+their proof of \cite[Theorem~1]{LM}: the choice \(r=2d+2\), the bound on
+independent sets, and the deletion of one vertex from each short cycle, a method
+going back to Erd\H{o}s \cite{Erdos59}. New here are condition (N), its proof
+for the random graph, and Steps 2 and 3 of Lemma~\ref{lem:det}. We include
+complete proofs, with our choice of parameters.
+
+\paragraph{Idea.} The vertex set of the random graph is divided into blocks
+\(V_1,\ldots,V_r\), and the edge densities between blocks increase very rapidly
+along a fixed order of the block pairs. If \(A\) and \(B\) are anticomplete,
+then for one of them, say \(B\), there is an index \(i\) such that every block
+pair on which \(B\) is large has one block among \(V_1,\ldots,V_i\) and the
+other after \(V_i\). Each of the two parts of \(B\) is then 2-degenerate, hence
+3-colourable, which gives \(\chi(B)\le 6\) \cite{LM}. We move from the upper
+part to the lower part those vertices that have a neighbour in a later block of
+\(B\). Condition (N) says that in a random graph there are few of them: so few
+that the enlarged lower part is still 3-colourable. What remains of the upper
+part is an independent set, so \(3+1\) colours suffice.
+
+\section{Blocks, pairs and conditions}\label{sec:setup}
+
+Let \(r\ge2\), and let \(H\) be a graph whose vertex set is the disjoint union of
+independent sets (\emph{blocks}) \(V_1,\ldots,V_r\), each of size \(n\). A
+\emph{pair} is \((i,j)\) with \(1\le i<j\le r\). Each pair \(e\) has a real
+parameter \(D_e>1\). Put
+\[
+ s_e=nD_e^{-1/3},\qquad t_e=nD_e^{-8}.
+\]
+Order the pairs by increasing second index, and for equal second index by
+decreasing first index, and write \(e\prec f\) if \(e\) comes strictly before
+\(f\). Thus
+\[
+ (1,2)\prec(2,3)\prec(1,3)\prec(3,4)\prec(2,4)\prec(1,4)\prec\cdots.
+\]
+For \(X\subseteq V(H)\) let \(X_i=X\cap V_i\). The pair \((i,j)\) is
+\emph{weak for \(X\)} if \(\min\{|X_i|,|X_j|\}\le t_{ij}\), and \emph{strong for
+\(X\)} otherwise. A pair that is weak for \(X\) is weak for every subset of
+\(X\). Let \(W_X\) be the graph on \(X\) formed by the edges of \(H[X]\) that
+lie between \(X_i\) and \(X_j\) for pairs \((i,j)\) weak for \(X\).
+
+We use four conditions.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=3em]
+\item[(O)] \(D_e\ge100r^3\) for every pair \(e\), and \(D_f\ge D_e^{36}\)
+whenever \(e\prec f\).
+\item[(L)] For every pair \((i,j)\), if \(U\subseteq V_i\) and
+\(U'\subseteq V_j\) both have size at least \(s_{ij}\), then some edge of \(H\)
+joins \(U\) to \(U'\).
+\item[(S)] For every nonempty \(X\subseteq V(H)\),
+\(|E(W_X)|<3|X|/2\).
+\item[(N)] For all \(i<x<y\) and every \(U\subseteq V_y\) with
+\(|U|\le s_{iy}\), at most \(nD_{iy}^{-1/4}\) vertices of \(V_x\) have a
+neighbour in \(U\).
+\end{enumerate}
+
+Condition (O) has two consequences for pairs \(e\prec f\):
+\begin{equation}\label{eq:one}
+ s_f<t_e,
+\end{equation}
+since \(D_f^{1/3}\ge D_e^{12}>D_e^{8}\); and
+\begin{equation}\label{eq:two}
+ r\,nD_f^{-1/4}\le t_e,
+\end{equation}
+since \(D_f^{1/4}\ge D_e^{9}\ge rD_e^{8}\).
+
+\section{The deterministic lemma}\label{sec:det}
+
+\begin{lemma}\label{lem:det}
+If \(H\) satisfies \textup{(O)}, \textup{(L)}, \textup{(S)} and \textup{(N)},
+then every anticomplete pair \(A,B\) in \(H\) satisfies
+\(\min\{\chi(A),\chi(B)\}\le4\).
+\end{lemma}
+
+\begin{proof}
+\emph{Step 0: a set for which every pair is weak is 3-colourable.} Suppose that
+every pair is weak for \(X\). Then every pair is weak for every nonempty
+\(Y\subseteq X\), so \(H[Y]=W_Y\), and by (S) the graph \(H[Y]\) has average
+degree less than \(3\), hence a vertex of degree at most \(2\). So \(H[X]\) is
+2-degenerate and \(\chi(X)\le3\).
+
+If every pair is weak for \(A\), or every pair is weak for \(B\), we are done by
+Step~0. Otherwise let \((i,j)\) be the \(\prec\)-first pair that is strong for
+\(A\) or for \(B\). Exchanging the names of \(A\) and \(B\) if necessary, we may
+assume that \((i,j)\) is strong for \(A\), so that \(|A_i|>t_{ij}\) and
+\(|A_j|>t_{ij}\). We show that \(\chi(B)\le4\).
+
+\emph{Step 1: every pair \((k,l)\) strong for \(B\) satisfies
+\(k\le i<j\le l\).} By the choice of \((i,j)\), the pair \((k,l)\) equals
+\((i,j)\) or comes after it. Hence \(l\ge j\), and if \(l=j\) then \(k\le i\).
+Let \(l>j\) and suppose that \(k>i\). Then \((i,l)\) comes after \((i,j)\),
+because \(l>j\), and after \((k,l)\), because \(i<k\). By \eqref{eq:one},
+\(|A_i|>t_{ij}>s_{il}\) and \(|B_l|>t_{kl}>s_{il}\). By (L) some edge joins
+\(A_i\) to \(B_l\), which is impossible. So \(k\le i\).
+
+\emph{Step 2: \(|B_l|<s_{il}\) for every \(l>j\).} The pair \((i,l)\) comes
+after \((i,j)\), so \(|A_i|>t_{ij}>s_{il}\) by \eqref{eq:one}. If
+\(|B_l|\ge s_{il}\), then (L) gives an edge from \(A_i\) to \(B_l\), which is
+impossible.
+
+\emph{Step 3: the colouring.} For \(y\ge j\) let \(S_y\) be the set of vertices
+of \(B_y\) that have a neighbour in \(B_l\) for some \(l>y\). Put
+\[
+ I=\bigcup_{y\ge j}(B_y\setminus S_y),\qquad
+ X=B\setminus I=\bigcup_{m<j}B_m\;\cup\;\bigcup_{y\ge j}S_y.
+\]
+The set \(I\) is independent: blocks are independent, and if an edge joined
+\(B_y\) to \(B_l\) with \(j\le y<l\), then its end in \(B_y\) would lie in
+\(S_y\).
+
+We claim that every pair \((x,y)\) is weak for \(X\).
+\begin{itemize}
+\item If \(y<j\) or \(x>i\), then \((x,y)\) is weak for \(B\) by Step~1, hence
+weak for \(X\).
+\item Let \(x\le i\) and \(y\ge j\). Then \(X_y=S_y\). For each \(l>y\) we have
+\(i<y<l\) and \(|B_l|<s_{il}\) by Step~2, so (N), applied to the triple
+\(i<y<l\), shows that at most \(nD_{il}^{-1/4}\) vertices of \(V_y\) have a
+neighbour in \(B_l\). There are fewer than \(r\) indices \(l>y\), and
+\((x,y)\prec(i,l)\) for each of them because \(l>y\). By \eqref{eq:two},
+\[
+ |S_y|\le\sum_{l>y}nD_{il}^{-1/4}\le t_{xy}.
+\]
+So \((x,y)\) is weak for \(X\).
+\end{itemize}
+By Step~0, \(\chi(X)\le3\). Using a fourth colour on \(I\) gives
+\(\chi(B)\le4\).
+\end{proof}
+
+\section{The random graph}\label{sec:random}
+
+\begin{lemma}\label{lem:random}
+Fix \(r\ge2\), \(g\ge4\) and parameters \(D_e\) satisfying \textup{(O)}. For
+\(n>\max_eD_e\) let \(H\) be the random graph on blocks \(V_1,\ldots,V_r\) of
+size \(n\) in which each possible edge between \(V_i\) and \(V_j\) is present
+independently with probability \(D_{ij}/n\), for every pair \((i,j)\). With
+probability tending to \(1\) as \(n\to\infty\), the graph \(H\) satisfies
+\textup{(L)}, \textup{(S)} and \textup{(N)} and has at most \(\sqrt n\) cycles
+of length less than \(g\).
+\end{lemma}
+
+\begin{proof}
+If \(Z\) is a sum of independent indicators with mean at most \(\mu\) and
+\(q\ge1\) is an integer, then
+\begin{equation}\label{eq:tail}
+ \Prob(Z\ge q)\le\frac{\mu^q}{q!}\le\Bigl(\frac{e\mu}{q}\Bigr)^{q}.
+\end{equation}
+The first inequality is the union bound over the \(q\)-element sets of
+indicators, since the sum over these sets of the product of their probabilities
+is at most \(\mu^q/q!\).
+
+\emph{Condition \textup{(L)}.} Fix \((i,j)\), write \(D=D_{ij}\), and let
+\(U\subseteq V_i\), \(U'\subseteq V_j\) have size at least \(s_{ij}\). The
+probability that no edge joins them is at most
+\[
+ (1-D/n)^{|U||U'|}\le\exp\bigl(-(D/n)\,n^2D^{-2/3}\bigr)
+ =\exp\bigl(-nD^{1/3}\bigr).
+\]
+There are at most \(4^n\) choices of \((U,U')\) and at most \(r^2\) pairs, and
+\(D^{1/3}>4\). So (L) fails with probability at most
+\(r^2\exp\bigl(n(\ln4-4)\bigr)=o(1)\).
+
+\emph{Condition \textup{(S)}.} Let \(N=rn\) and
+\(D_*=\min_eD_e\ge100r^3\ge4e\,r^{7/4}\), where \(e=2.718\ldots\). Fix
+\(X\subseteq V(H)\) with \(|X|=m\ge1\). Which pairs are weak for \(X\) depends
+only on \(X\). Let the pair with parameter \(D\) be weak for \(X\), and let
+\(u\le v\) be the sizes of the two parts of \(X\) on it. The expected number of
+edges of \(H[X]\) on this pair is \(Duv/n\), and since \(u/n\le D^{-8}\) and
+\(u\le m\),
+\[
+ \frac{Du}{n}=D\Bigl(\frac un\Bigr)^{1/4}\Bigl(\frac un\Bigr)^{3/4}
+ \le D^{-1}\Bigl(\frac mn\Bigr)^{3/4}.
+\]
+The sum of \(v\) over all pairs is at most
+\(\sum_{a<b}(|X_a|+|X_b|)\le rm\). Hence
+\[
+ \mu_X:=\Exp|E(W_X)|\le\frac{rm}{D_*}\Bigl(\frac mn\Bigr)^{3/4}
+ =\frac{r^{7/4}m}{D_*}\Bigl(\frac mN\Bigr)^{3/4}
+ \le\frac{m}{4e}\Bigl(\frac mN\Bigr)^{3/4}.
+\]
+Apply \eqref{eq:tail} with \(q=\lceil3m/2\rceil\). The number
+\(e\mu_X/q\) is at most \(\frac14(m/N)^{3/4}<1\), so
+\[
+ \Prob\Bigl(|E(W_X)|\ge\frac{3m}{2}\Bigr)
+ \le\Bigl[\tfrac14\Bigl(\frac mN\Bigr)^{3/4}\Bigr]^{3m/2}
+ =8^{-m}\Bigl(\frac mN\Bigr)^{9m/8}.
+\]
+There are at most \((eN/m)^m\) sets \(X\) of size \(m\), so the probability that
+some set of size \(m\) violates (S) is at most \((e/8)^m(m/N)^{m/8}\). For
+\(m\le\sqrt N\) this is at most \(\bigl((e/8)N^{-1/16}\bigr)^m\), and the sum
+over these \(m\) is \(O(N^{-1/16})\). For \(m>\sqrt N\) it is at most
+\((e/8)^m\), and the sum over these \(m\) is \(o(1)\).
+
+\emph{Condition \textup{(N)}.} Fix \(i<x<y\), and put \(E=D_{iy}\) and
+\(D=D_{xy}\). Since \((x,y)\prec(i,y)\), condition (O) gives \(D\le E^{1/36}\),
+and \(E\ge100^{36}\), so \(\ln E>72\). Let \(u=\lfloor nE^{-1/3}\rfloor\) and
+let \(q\) be the least integer greater than \(nE^{-1/4}\). Enlarging \(U\) does
+not decrease the set of vertices with a neighbour in \(U\), so it is enough to
+treat sets \(U\subseteq V_y\) with \(|U|=u\); take \(n\) so large that
+\(u\ge1\). The number of vertices of \(V_x\) with a neighbour in \(U\) is at
+most the number of edges from \(U\) to \(V_x\), which is a sum of independent
+indicators with mean \(uD\le nDE^{-1/3}\). By \eqref{eq:tail}, the probability
+that there are at least \(q\) such edges is at most
+\[
+ \bigl(eDE^{-1/3}E^{1/4}\bigr)^q\le\bigl(eE^{1/36-1/12}\bigr)^q
+ =\bigl(eE^{-1/18}\bigr)^q\le E^{-q/36}
+ \le\exp\Bigl(-\frac{\ln E}{36}\,nE^{-1/4}\Bigr),
+\]
+where \(e\le E^{1/36}\) was used. The number of sets \(U\) is at most
+\((en/u)^u\). The function \(z\mapsto(en/z)^z\) is increasing on \((0,n]\), so
+this is at most
+\[
+ \bigl(eE^{1/3}\bigr)^{nE^{-1/3}}
+ =\exp\Bigl(nE^{-1/3}\Bigl(1+\frac{\ln E}{3}\Bigr)\Bigr)
+ \le\exp\Bigl(nE^{-1/3}\,\frac{\ln E}{2}\Bigr).
+\]
+Since \(E^{1/12}\ge e^{6}>36\), we have \(E^{-1/3}/2\le E^{-1/4}/72\). So the
+probability that (N) fails for this triple is at most
+\(\exp\bigl(-nE^{-1/4}(\ln E)/72\bigr)=o(1)\). There are at most \(r^3\)
+triples.
+
+\emph{Short cycles.} The expected number of cycles of length \(\ell\) is at
+most \((rn)^{\ell}(\max_eD_e/n)^{\ell}=(r\max_eD_e)^{\ell}\). So the expected
+number of cycles of length less than \(g\) is bounded independently of \(n\),
+and by Markov's inequality there are more than \(\sqrt n\) of them with
+probability \(o(1)\).
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+This follows the proof of \cite[Theorem~1]{LM}. Let \(r=2d+2\). Put
+\(D_{12}=100r^3\) and let each later parameter in the order \(\prec\) be the
+36th power of its predecessor; then (O) holds. By Lemma~\ref{lem:random} there
+are arbitrarily large \(n\) and graphs \(H\) satisfying (O), (L), (S) and (N)
+with at most \(\sqrt n\) cycles of length less than \(g\).
+
+\emph{Independent sets.} Let \(J\) be independent in \(H\). If
+\(|J_a|,|J_b|\ge n/r\) for some \(a<b\), then
+\(s_{ab}=nD_{ab}^{-1/3}\le n/r\) because \(D_{ab}\ge r^3\), and (L) gives an
+edge inside \(J\), which is impossible. So \(|J_a|\ge n/r\) for at most one
+\(a\), and \(|J|\le n+(r-1)n/r<2n\).
+
+Delete from \(H\) one vertex of each cycle of length less than \(g\), and let
+\(G\) be the remaining induced subgraph. Then \(G\) has girth at least \(g\)
+and \(|V(G)|\ge rn-\sqrt n\). Each colour class of a proper colouring of \(G\)
+is independent in \(H\), so
+\[
+ \chi(G)\ge\frac{rn-\sqrt n}{2n}\ge\frac r2-\frac12>d.
+\]
+If \(A,B\) is an anticomplete pair in \(G\), then it is an anticomplete pair in
+\(H\) with \(H[A]=G[A]\) and \(H[B]=G[B]\), since \(G\) is an induced subgraph
+of \(H\). Lemma~\ref{lem:det} gives \(\min\{\chi(A),\chi(B)\}\le4\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+Let \(t\ge3\), \(c\ge5\) and \(d\ge1\). Theorem~\ref{thm:main} with \(g=4\)
+gives a graph \(G\) with \(\chi(G)\ge d\) and no triangle, so that
+\(\omega(G)<3\le t\). Anticomplete sets \(A,B\) with \(\chi(A),\chi(B)\ge c\)
+would satisfy \(\min\{\chi(A),\chi(B)\}\ge5\).
+\end{proof}
+
+\section{A heuristic remark on \texorpdfstring{\(c=4\)}{c = 4}}
+
+\begin{remark}[\textsc{Heuristic}; not proved, and not used above]
+One expects that for \(r\ge11\) the graphs of Lemma~\ref{lem:random} contain
+anticomplete pairs with both sides of chromatic number at least \(4\), so that
+these graphs do not decide the case \(c=4\). Take \(B=L\cup T\) with
+\(L\subseteq V_1\cup V_2\cup V_3\) of size about \(\delta n/D_{1,10}\), chosen
+so that many vertices must be deleted to make \(H[L]\) bipartite, and
+\(T\subseteq V_{11}\) of size about \(\delta n/D_{4,11}\). Take for \(A\) the
+vertices of \(V_4\cup\cdots\cup V_{10}\) with no neighbour in \(B\); for small
+\(\delta\) this is most of these blocks. All pairs \((k,11)\) with \(k\le3\)
+are much denser than \(1/|L|\) and \(1/|T|\) require, so in a proper
+3-colouring of \(H[B]\) a colour used on many vertices of \(T\) would be almost
+absent from \(L\), and \(L\) would be 2-coloured after the deletion of too few
+vertices. Turning this into a proof requires, among other things, the existence
+of the set \(L\).
+\end{remark}
+
+\section{The Lean formalization}\label{sec:lean}
+
+Theorem~\ref{thm:main} is formalized in Lean~4 \cite{Lean4} with mathlib
+\cite{mathlib}, both at version 4.37.0, in the repository \cite{Repo}. The
+statement proved in \texttt{Erdos1111/Main.lean} is
+\begin{verbatim}
+theorem Erdos1111.erdos_1111 (d g : ℕ) (hd : 1 ≤ d) (hg : 4 ≤ g) :
+    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
+      (d : ℕ∞) ≤ G.chromaticNumber ∧ (g : ℕ∞) ≤ G.egirth ∧
+      ∀ A B : Set V, Anticomplete G A B →
+        min (G.induce A).chromaticNumber
+          (G.induce B).chromaticNumber ≤ 4
+\end{verbatim}
+where \texttt{Anticomplete G A B} is the conjunction of \texttt{Disjoint A B}
+and \(\forall a\in A\), \(\forall b\in B\), \(\neg\)\,\texttt{G.Adj a b}. The
+chromatic number takes values in \(\mathbb{N}\cup\{\infty\}\), and
+\texttt{egirth} is the length of a shortest cycle, equal to \(\infty\) if there
+is no cycle.
+
+\paragraph{Hypotheses and axioms.} The theorem has no hypotheses other than
+\(d\ge1\) and \(g\ge4\): no result from the literature is assumed. It depends
+only on the three standard axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. There is no \texttt{sorry}, no
+\texttt{native\_decide} and no added axiom in the proof.
+
+\paragraph{What is checked.} Lemma~\ref{lem:det} is \texttt{lemma1},
+Lemma~\ref{lem:random} enters as \texttt{lemma2}, and Section~\ref{sec:proof}
+is carried out in \texttt{exists\_condO}, \texttt{card\_indep\_le},
+\texttt{le\_chromaticNumber} and the final theorem. The formal
+\texttt{lemma2} asserts, for all large \(n\), the existence of a graph on the
+blocks satisfying (L), (S), (N) together with a set of at most \(\sqrt n\)
+vertices meeting every cycle of length less than \(g\). Its proof differs in
+detail from Section~\ref{sec:random}: it uses an exponential-moment bound in
+place of \eqref{eq:tail}, and it bounds the probability that (S) fails by
+\(1/99\) instead of showing that it tends to \(0\), which suffices for
+existence.
+
+\paragraph{What is not formalized.} Corollary~\ref{cor:main}, the heuristic
+remark, and the results of other authors cited in the introduction.
+
+\paragraph{Checking the statement.} The file
+\texttt{comparator/Headline/Challenge.lean} imports only mathlib, restates the
+definition and the theorem, and leaves the proof as \texttt{sorry};
+\texttt{Solution.lean} states the same and proves it from the project. The
+\texttt{leanprover/comparator} tool \cite{Comparator} checks that the two
+modules state the same theorem, that only the three axioms above are used, and
+replays the proof in the Lean kernel and in the independent nanoda kernel
+\cite{Nanoda}. The repository's continuous-integration workflow runs this
+check.
+
+\section{How this work was produced and checked}
+
+The argument, the Lean development and the text of this paper were written by
+AI agents (Anthropic Claude models) in December 2026. The informal proof
+(\texttt{proof.md} in the repository, whose argument the present text follows)
+was checked line by line by one AI referee agent, also a Claude model, which
+reported no gap; its report is in the repository. The referee saw neither the
+present text nor the final Lean development, which was completed later. The
+Lean kernel and the nanoda kernel check the formal proof of
+Theorem~\ref{thm:main}; whether the formal statement says what
+Theorem~\ref{thm:main} says is for the reader to judge from
+\texttt{Challenge.lean}. There has been no human peer review.
+
+A search for earlier work on 29 December 2026 (arXiv and other preprint
+servers, zbMATH Open, GitHub, Zenodo, the problem page and its forum, and
+further sources) found no source with a constant below \(6\) and none settling
+\(c=4\). Some sources could not be consulted, among them MathSciNet, and some
+were read only in part, so this is not a guarantee of priority.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{EP}
+T.~F. Bloom,
+\emph{Erd\H{o}s Problem \#1111},
+\url{https://www.erdosproblems.com/1111}, accessed 29 December 2026.
+
+\bibitem{CW}
+G.~Chen and S.~Wang,
+\emph{Coloring, complete pairs, and domination in tournaments},
+\href{https://arxiv.org/abs/2612.23355}{arXiv:2612.23355v1}, 14 December 2026.
+
+\bibitem{Comparator}
+\emph{comparator}, software,
+\url{https://github.com/leanprover/comparator}.
+
+\bibitem{EZE}
+M.~El-Zahar and P.~Erd\H{o}s,
+On the existence of two non-neighboring subgraphs in a graph,
+\emph{Combinatorica} \textbf{5} (1985), 295--300,
+\href{https://doi.org/10.1007/BF02579243}{doi:10.1007/BF02579243}.
+
+\bibitem{Erdos59}
+P.~Erd\H{o}s,
+Graph theory and probability,
+\emph{Canad.\ J.\ Math.}\ \textbf{11} (1959), 34--38,
+\href{https://doi.org/10.4153/CJM-1959-003-9}{doi:10.4153/CJM-1959-003-9}.
+
+\bibitem{IA}
+Inaccessible-Aleph,
+\emph{erdos-1111-proofs}, Lean~4 source,
+\url{https://github.com/Inaccessible-Aleph/erdos-1111-proofs}, December 2026.
+
+\bibitem{Jav}
+Javilop,
+\emph{erdos-1111-verification}, Lean~4 source,
+\url{https://github.com/Javilop/erdos-1111-verification}, December 2026.
+
+\bibitem{Kawane}
+R.~R. Kawane, preprints and Lean sources on Erd\H{o}s Problem \#1111 in the case
+of two anticomplete odd cycles, Zenodo, December 2026,
+\href{https://doi.org/10.5281/zenodo.25208040}{doi:10.5281/zenodo.25208040},
+\href{https://doi.org/10.5281/zenodo.25226503}{doi:10.5281/zenodo.25226503},
+\href{https://doi.org/10.5281/zenodo.25700373}{doi:10.5281/zenodo.25700373}.
+
+\bibitem{KN}
+F.~Klingelhoefer and A.~Newman,
+Bounding the chromatic number of dense digraphs by arc neighborhoods,
+\emph{Combinatorica} \textbf{44} (2024), 881--895,
+\href{https://doi.org/10.1007/s00493-024-00098-z}{doi:10.1007/s00493-024-00098-z}.
+
+\bibitem{LM}
+C.~Liu and B.~Meng,
+\emph{A disproof of the El-Zahar--Erd\H{o}s conjecture},
+\href{https://arxiv.org/abs/2611.24735}{arXiv:2611.24735v1}, 18 November 2026.
+
+\bibitem{LMLean}
+C.~Liu and B.~Meng,
+\emph{erdos-1111-lean}, Lean~4 source,
+\url{https://github.com/r13n-group/erdos-1111-lean}, November 2026.
+
+\bibitem{LTS}
+lefttosolve2,
+\emph{open-math-agents}, Lean~4 source,
+\url{https://github.com/lefttosolve2/open-math-agents}, December 2026.
+
+\bibitem{mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proceedings of CPP 2020}, ACM, 2020, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{Repo}
+A.~McKenna,
+\emph{erdos-1111}, source of this paper and of the Lean formalization,
+\url{https://github.com/mysticflounder/erdos-1111}.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich,
+The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science,
+Springer, 2021, 625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Nanoda}
+\emph{nanoda\_lib}, an independent Lean type checker,
+\url{https://github.com/ammkrn/nanoda_lib}.
+
+\bibitem{NSS}
+T.~Nguyen, A.~Scott and P.~Seymour,
+On a problem of El-Zahar and Erd\H{o}s,
+\emph{J.\ Combin.\ Theory Ser.~B} \textbf{165} (2024), 211--222,
+\href{https://doi.org/10.1016/j.jctb.2023.11.004}{doi:10.1016/j.jctb.2023.11.004};
+\href{https://arxiv.org/abs/2303.13449}{arXiv:2303.13449}.
+
+\bibitem{Tok}
+tokengr1nder,
+\emph{Erdos1111}, Lean~4 source,
+\url{https://github.com/tokengr1nder/Erdos1111}, December 2026.
+
+\bibitem{Wagon}
+S.~Wagon,
+A bound on the chromatic number of graphs without certain induced subgraphs,
+\emph{J.\ Combin.\ Theory Ser.~B} \textbf{29} (1980), 345--346,
+\href{https://doi.org/10.1016/0095-8956(80)90093-3}{doi:10.1016/0095-8956(80)90093-3}.
+
+\bibitem{Yu}
+Y.~Yu, two preprints on the El-Zahar--Erd\H{o}s problem for intersection graphs
+of subtree products, Zenodo, 6 December 2026,
+\href{https://doi.org/10.5281/zenodo.24894541}{doi:10.5281/zenodo.24894541},
+\href{https://doi.org/10.5281/zenodo.24895426}{doi:10.5281/zenodo.24895426}.
+
+\end{thebibliography}
+\end{document}
