@@ -15,6 +15,7 @@ abstract: >-
 authors:
   - family-names: McKenna
     given-names: Adam
+doi: "10.5281/zenodo.25774641"
 repository-code: "https://github.com/mysticflounder/erdos-1111"
 license:
   - CC-BY-4.0

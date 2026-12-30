@@ -164,6 +164,8 @@ priority. If you know of earlier work, please open an issue.
 
 ## How to cite
 
+DOI (all versions): [10.5281/zenodo.25774641](https://doi.org/10.5281/zenodo.25774641).
+
 See [`CITATION.cff`](CITATION.cff). In BibTeX:
 
 ```bibtex
@@ -173,6 +175,7 @@ See [`CITATION.cff`](CITATION.cff). In BibTeX:
                   anticomplete pair has a 4-colourable side},
   year         = {2026},
   howpublished = {\url{https://github.com/mysticflounder/erdos-1111}},
+  doi          = {10.5281/zenodo.25774641},
   note         = {Version 1.0.0. Manuscript and Lean formalization}
 }
 ```
