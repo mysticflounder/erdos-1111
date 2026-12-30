@@ -153,7 +153,7 @@ priority. If you know of earlier work, please open an issue.
 
 ## How this was produced and checked
 
-- The proof was written by an AI agent (Anthropic Claude) during a pass over open Erdős problems in
+- The proof was written by an AI agent (Anthropic Claude) in
   December 2026.
 - One independent AI referee agent, also a Claude model, checked `proof.md` line by line; verdict
   **confirmed**. See [`referee/`](referee/). The report was written before the full Lean proof existed.
