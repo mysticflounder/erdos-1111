@@ -34,7 +34,7 @@
 \title{Graphs of large girth and chromatic number in which\\
 every anticomplete pair has a \(4\)-colourable side}
 \author{Adam McKenna\thanks{\texttt{adam@flounder.net}}}
-\date{December 29, 2026 (version 1.0.0). \href{https://doi.org/10.5281/zenodo.25774641}{doi:10.5281/zenodo.25774641}\\[4pt] {\small The paper text was written by an AI agent (\texttt{claude-sonnet-5-6});\\ the proofs and the Lean formalization by AI agents (Anthropic Claude models).}}
+\date{December 29, 2026 (version 1.0.1). \href{https://doi.org/10.5281/zenodo.25774641}{doi:10.5281/zenodo.25774641}\\[4pt] {\small The paper text was written by an AI agent (\texttt{claude-sonnet-5-6});\\ the proofs and the Lean formalization by AI agents (Anthropic Claude models).}}
 \hypersetup{pdftitle={Graphs of large girth and chromatic number in which every anticomplete pair has a 4-colourable side},
  pdfauthor={Adam McKenna},bookmarksnumbered=true}
 \begin{document}
@@ -49,8 +49,8 @@ are graphs of arbitrarily large chromatic number and girth in which every
 anticomplete pair has a side of chromatic number at most \(6\). Chen and Wang
 later gave another construction with the same constant. We lower the constant
 \(6\) to \(4\). Consequently the statement fails for every \(t\ge3\) and
-\(c\ge5\). El-Zahar and Erd\H{o}s proved it for \(c\le3\), so these results
-leave only \(c=4\) undecided. The random graph is that of Liu and Meng; the
+\(c\ge5\). El-Zahar and Erd\H{o}s proved it for \(c\le3\), so for
+\(t\ge3\) these results leave only \(c=4\) undecided. The random graph is that of Liu and Meng; the
 new ingredients are a condition on neighbourhoods in the random graph and a
 \(3+1\) colouring in place of a \(3+3\) colouring. The theorem is formalized
 in Lean~4.
@@ -95,7 +95,9 @@ implies the El-Zahar--Erd\H{o}s statement, and Klingelhoefer and Newman
 \paragraph{The disproof.} Liu and Meng \cite{LM} (18 November 2026) proved that
 for all \(d\ge1\) and \(g\ge4\) there is a graph with chromatic number at least
 \(d\) and girth at least \(g\) in which every anticomplete pair \(A,B\)
-satisfies \(\min\{\chi(A),\chi(B)\}\le6\). Taking \(g=4\), the statement fails
+satisfies \(\min\{\chi(A),\chi(B)\}\le6\). In the words of their abstract, any
+two vertex-disjoint induced subgraphs ``that each require at least seven colors
+are joined by an edge''. Taking \(g=4\), the statement fails
 for \(t=3\) and \(c=7\). Chen and Wang \cite[Theorem~3.1]{CW} (14 December
 2026) obtained the constant \(6\) with a related layered random graph, for
 every \(k\ge2\) and \(g\ge8\) with chromatic number exactly \(k\), together
@@ -245,7 +247,8 @@ We claim that every pair \((x,y)\) is weak for \(X\).
 \begin{itemize}
 \item If \(y<j\) or \(x>i\), then \((x,y)\) is weak for \(B\) by Step~1, hence
 weak for \(X\).
-\item Let \(x\le i\) and \(y\ge j\). Then \(X_y=S_y\). For each \(l>y\) we have
+\item Let \(x\le i\) and \(y\ge j\). Then \(X_y=S_y\), and \(i<j\le y\). If
+\(y=r\) then \(S_y\), and hence \(X_y\), is empty. For \(y<r\) and each \(l>y\) we have
 \(i<y<l\) and \(|B_l|<s_{il}\) by Step~2, so (N), applied to the triple
 \(i<y<l\), shows that at most \(nD_{il}^{-1/4}\) vertices of \(V_y\) have a
 neighbour in \(B_l\). There are fewer than \(r\) indices \(l>y\), and

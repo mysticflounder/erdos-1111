@@ -10,7 +10,7 @@ abstract: >-
   anticomplete pair has a side of chromatic number at most 6. We lower the constant 6 to 4, using
   their random block graph with an added condition on neighbourhoods and a 3+1 colouring in place
   of a 3+3 colouring. Consequently the statement fails for every t ≥ 3 and c ≥ 5; it holds for
-  c ≤ 3 by El-Zahar and Erdős, and the case c = 4 is not settled. The theorem is formalized in
+  c ≤ 3 by El-Zahar and Erdős, and for t ≥ 3 the case c = 4 is not settled. The theorem is formalized in
   Lean 4 with no external hypotheses.
 authors:
   - family-names: McKenna
@@ -29,5 +29,5 @@ keywords:
   - "Lean 4"
   - "mathlib"
   - "formal verification"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"

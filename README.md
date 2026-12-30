@@ -176,7 +176,7 @@ See [`CITATION.cff`](CITATION.cff). In BibTeX:
   year         = {2026},
   howpublished = {\url{https://github.com/mysticflounder/erdos-1111}},
   doi          = {10.5281/zenodo.25774641},
-  note         = {Version 1.0.0. Manuscript and Lean formalization}
+  note         = {Version 1.0.1. Manuscript and Lean formalization}
 }
 ```
 

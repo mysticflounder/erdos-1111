@@ -7,7 +7,7 @@
       "name": "McKenna, Adam"
     }
   ],
-  "description": "Disjoint vertex sets of a graph are anticomplete if no edge joins them. El-Zahar and Erdős asked (Erdős Problem 1111) whether graphs of bounded clique number and large chromatic number must contain two anticomplete sets of large chromatic number. Liu and Meng (arXiv:2611.24735) answered this negatively: there are graphs of arbitrarily large chromatic number and girth in which every anticomplete pair has a side of chromatic number at most 6. We lower the constant 6 to 4, using their random block graph with an added condition on neighbourhoods and a 3+1 colouring in place of a 3+3 colouring. Consequently the statement fails for every t ≥ 3 and c ≥ 5; it holds for c ≤ 3 by El-Zahar and Erdős, and the case c = 4 is not settled. The theorem is formalized in Lean 4 with no external hypotheses.\n\nThe paper is the file paper/erdos-1111.pdf in this record; its LaTeX source is paper/erdos-1111.tex. The paper text was written by an AI agent (claude-sonnet-5-6); the proofs and the Lean formalization by AI agents (Anthropic Claude models).",
+  "description": "Disjoint vertex sets of a graph are anticomplete if no edge joins them. El-Zahar and Erdős asked (Erdős Problem 1111) whether graphs of bounded clique number and large chromatic number must contain two anticomplete sets of large chromatic number. Liu and Meng (arXiv:2611.24735) answered this negatively: there are graphs of arbitrarily large chromatic number and girth in which every anticomplete pair has a side of chromatic number at most 6. We lower the constant 6 to 4, using their random block graph with an added condition on neighbourhoods and a 3+1 colouring in place of a 3+3 colouring. Consequently the statement fails for every t ≥ 3 and c ≥ 5; it holds for c ≤ 3 by El-Zahar and Erdős, and for t ≥ 3 the case c = 4 is not settled. The theorem is formalized in Lean 4 with no external hypotheses.\n\nThe paper is the file paper/erdos-1111.pdf in this record; its LaTeX source is paper/erdos-1111.tex. The paper text was written by an AI agent (claude-sonnet-5-6); the proofs and the Lean formalization by AI agents (Anthropic Claude models).",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -21,6 +21,6 @@
     "Lean 4",
     "formal verification"
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-29"
 }
